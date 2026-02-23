@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$FRIEREN - Immortal Meme</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+h1{
+font-size:70px;
+margin-top:100px;
+background:linear-gradient(90deg,#5ce1ff,#a855f7);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:pulse 2s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.05);}
+}
+
+button{
+padding:15px 30px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.buy{
+background:#5ce1ff;
+color:black;
+}
+
+.buy:hover{
+box-shadow:0 0 25px #5ce1ff;
+transform:scale(1.1);
+}
+
+.section{
+padding:60px 20px;
+}
+
+.stat{
+font-size:24px;
+margin:10px;
+}
+
+.contract{
+background:#111;
+padding:15px;
+border-radius:10px;
+display:inline-block;
+}
+
+.footer{
+margin-top:50px;
+padding:30px;
+background:#0a0a0a;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<h1>$FRIEREN</h1>
+<h2>The Immortal Meme of Solana</h2>
+
+<button class="buy" onclick="window.open('LINK_DEXSCREENER')">BUY NOW 🚀</button>
+<button onclick="connectWallet()">Connect Phantom 👻</button>
+
+<div class="section">
+<h2>LIVE STATS</h2>
+<div class="stat">Price: $<span id="price">0.0000001</span></div>
+<div class="stat">Holders: <span id="holders">3</span></div>
+</div>
+
+<div class="section">
+<h2>WHAT IS THIS?</h2>
+<p>
+Other meme coins die in 3 days.<br>
+Frieren survives centuries.<br><br>
+No roadmap.<br>
+No promises.<br>
+Only eternal vibes.
+</p>
+</div>
+
+<div class="section">
+<h2>CONTRACT</h2>
+<div class="contract">
+<span id="contract">TU_CONTRATO_AQUI</span><br><br>
+<button onclick="copyContract()">Copy</button>
+</div>
+</div>
+
+<div class="section">
+<button onclick="window.open('LINK_TELEGRAM')">Telegram</button>
+<button onclick="window.open('LINK_TWITTER')">Twitter</button>
+</div>
+
+<div class="footer">
+<p>© 2026 Frieren Token</p>
+<p>Built on Solana ⚡</p>
+</div>
+
+<script>
+// Fake price movement
+setInterval(()=>{
+let price=document.getElementById("price");
+let value=parseFloat(price.innerText);
+value=value+(Math.random()*0.00000005);
+price.innerText=value.toFixed(7);
+},2000);
+
+// Fake holders counter
+setInterval(()=>{
+let holders=document.getElementById("holders");
+let count=parseInt(holders.innerText);
+holders.innerText=count+Math.floor(Math.random()*2);
+},5000);
+
+// Copy contract
+function copyContract(){
+let text=document.getElementById("contract").innerText;
+navigator.clipboard.writeText(text);
+alert("Contract Copied!");
+}
+
+// Phantom connect
+async function connectWallet(){
+if(window.solana && window.solana.isPhantom){
+try{
+await window.solana.connect();
+alert("Wallet Connected 👻");
+}catch(err){
+alert("Connection Failed");
+}
+}else{
+alert("Install Phantom Wallet");
+}
+}
+
+// Star background
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+for(let i=0;i<150;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+radius:Math.random()*1.5
+});
+}
+
+function drawStars(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="white";
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.radius,0,Math.PI*2);
+ctx.fill();
+});
+requestAnimationFrame(drawStars);
+}
+
+drawStars();
+</script>
+
+</body>
+</html>
